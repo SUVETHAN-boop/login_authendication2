@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Welcome back</h1>
+    <p class="subtitle">Log in to your account</p>
+ 
+    <div class="error" id="error-box"></div>
+ 
+    <form id="login-form">
+      <label for="email">Email</label>
+      <input type="email" id="email" required autocomplete="email" />
+ 
+      <label for="password">Password</label>
+      <input type="password" id="password" required autocomplete="current-password" />
+ 
+      <button type="submit">Log In</button>
+    </form>
+ 
+    <p class="footer-link">
+      Don't have an account? <a href="register.html">Sign up</a>
+    </p>
+  </div>
+ 
+  <script src="auth.js"></script>
+  <script>
+    const form = document.getElementById("login-form");
+    const errorBox = document.getElementById("error-box");
+ 
+    // If already logged in, skip straight to the dashboard
+    if (getSession()) {
+      window.location.href = "dashboard.html";
+    }
+ 
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.style.display = "none";
+ 
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+ 
+      try {
+        await loginUser({ email, password });
+        window.location.href = "dashboard.html";
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

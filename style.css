@@ -1,0 +1,148 @@
+ · CSS
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+ 
+body {
+  background: linear-gradient(135deg, #1f2937, #111827);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e5e7eb;
+}
+ 
+.card {
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+ 
+.card h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+ 
+.card p.subtitle {
+  color: #9ca3af;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+ 
+label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+  color: #d1d5db;
+}
+ 
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border: 1px solid #4b5563;
+  background: #111827;
+  color: #f9fafb;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+ 
+input:focus {
+  border-color: #6366f1;
+}
+ 
+button {
+  width: 100%;
+  padding: 0.7rem;
+  border: none;
+  border-radius: 8px;
+  background: #6366f1;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  margin-top: 0.25rem;
+}
+ 
+button:hover {
+  background: #4f46e5;
+}
+ 
+button.secondary {
+  background: transparent;
+  border: 1px solid #4b5563;
+  color: #d1d5db;
+}
+ 
+button.secondary:hover {
+  background: #374151;
+}
+ 
+.error {
+  background: #7f1d1d;
+  color: #fecaca;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  display: none;
+}
+ 
+.success {
+  background: #14532d;
+  color: #bbf7d0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  display: none;
+}
+ 
+.footer-link {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+ 
+.footer-link a {
+  color: #818cf8;
+  text-decoration: none;
+}
+ 
+.footer-link a:hover {
+  text-decoration: underline;
+}
+ 
+.dashboard {
+  max-width: 600px;
+  text-align: left;
+}
+ 
+.dashboard .welcome {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+ 
+.dashboard .info-box {
+  background: #111827;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+  font-size: 0.85rem;
+  color: #9ca3af;
+  line-height: 1.5;
+}
