@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Create an account</h1>
+    <p class="subtitle">Sign up to get started</p>
+ 
+    <div class="error" id="error-box"></div>
+    <div class="success" id="success-box"></div>
+ 
+    <form id="register-form">
+      <label for="username">Username</label>
+      <input type="text" id="username" required autocomplete="username" placeholder="Username" />
+ 
+      <label for="email">Email</label>
+      <input type="email" id="email" required autocomplete="email" placeholder="Email" />
+ 
+      <label for="password">Password</label>
+      <input type="password" id="password" required minlength="8" autocomplete="new-password" placeholder="Password" />
+ 
+      <label for="confirm-password">Confirm password</label>
+      <input type="password" id="confirm-password" required minlength="8" autocomplete="new-password" placeholder="Confirm Password" />
+ 
+      <button type="submit">Register</button>
+    </form>
+ 
+    <p class="footer-link">
+      Already have an account? <a href="index.html">Log in</a>
+    </p>
+  </div>
+ 
+  <script src="auth.js"></script>
+  <script>
+    const form = document.getElementById("register-form");
+    const errorBox = document.getElementById("error-box");
+    const successBox = document.getElementById("success-box");
+ 
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.style.display = "none";
+      successBox.style.display = "none";
+ 
+      const username = document.getElementById("username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirm-password").value;
+ 
+      if (!username) {
+        errorBox.textContent = "Username is required.";
+        errorBox.style.display = "block";
+        return;
+      }
+ 
+      if (!email) {
+        errorBox.textContent = "Email is required.";
+        errorBox.style.display = "block";
+        return;
+      }
+ 
+      if (!password) {
+        errorBox.textContent = "Password is required.";
+        errorBox.style.display = "block";
+        return;
+      }
+ 
+      if (password.length < 8 || !/\d/.test(password)) {
+        errorBox.textContent = "Password must be at least 8 characters and include at least one number.";
+        errorBox.style.display = "block";
+        return;
+      }
+ 
+      if (password !== confirmPassword) {
+        errorBox.textContent = "Passwords do not match.";
+        errorBox.style.display = "block";
+        return;
+      }
+ 
+      try {
+        await registerUser({ username, email, password });
+        successBox.textContent = "Account created! Redirecting to login...";
+        successBox.style.display = "block";
+        form.reset();
+        setTimeout(() => (window.location.href = "index.html"), 1200);
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

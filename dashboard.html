@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card dashboard">
+    <h1>Dashboard</h1>
+    <p class="welcome" id="welcome-msg">Loading...</p>
+ 
+    <div class="info-box">
+      This page is <strong>protected</strong> — it checks for an active
+      session as soon as it loads and redirects back to the login page if
+      none exists. Try opening it in a new tab, or clearing your session
+      storage, to see the redirect happen.
+    </div>
+ 
+    <button id="logout-btn" class="secondary">Log Out</button>
+  </div>
+ 
+  <script src="auth.js"></script>
+  <script>
+    // Guard this page — redirects to index.html if not logged in
+    const session = requireAuth();
+ 
+    if (session) {
+      const displayName = session.username || session.name || session.email;
+      document.getElementById("welcome-msg").textContent =
+        `You're logged in as ${displayName} (${session.email}).`;
+    }
+ 
+    document.getElementById("logout-btn").addEventListener("click", logout);
+  </script>
+</body>
+</html>
